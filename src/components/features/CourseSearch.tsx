@@ -1,5 +1,6 @@
 "use client";
 
+import { useDebounce } from "@/hooks/useDebounce";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Course } from "@/types/course";
@@ -12,12 +13,7 @@ type CourseSearchProps = {
 export function CourseSearch({ courses }: CourseSearchProps) {
   const searchParams = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [debouncedQuery, setDebouncedQuery] = useState(query);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setDebouncedQuery(query), 300);
-    return () => clearTimeout(timer);
-  }, [query]);
+  const debouncedQuery = useDebounce(query);
 
   useEffect(() => {
     const url = new URL(window.location.href);
